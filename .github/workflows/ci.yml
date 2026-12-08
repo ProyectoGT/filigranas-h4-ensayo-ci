@@ -1,0 +1,18 @@
+name: CI Ensayo H4
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+jobs:
+  ci-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check fixture flag
+        run: |
+          if [ -f FAIL_CI ]; then
+            echo "Fallo reproducible activado por FAIL_CI"
+            exit 1
+          fi
+          echo "CI ensayo H4 OK"
